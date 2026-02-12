@@ -1,0 +1,101 @@
+<div class="container-fluid">
+    <div class="row">
+        <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse min-vh-100">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/panel-admin">
+                            <i class="fas fa-home me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white active fw-bold" href="/admin/contratos">
+                            <i class="fas fa-file-invoice me-2"></i> Contratos/Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/clientes">
+                            <i class="fas fa-users me-2"></i> Clientes
+                        </a>
+                    </li>
+                </ul>
+                <hr class="text-secondary">
+                <div class="px-3">
+                    <a href="/admin/login/logout" class="btn btn-sm btn-outline-danger w-100">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Detalle de Contrato #{{contrato.id}}</h1>
+                <a href="/admin/contratos" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-arrow-left"></i> Volver al listado
+                </a>
+            </div>
+
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Información General</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <p class="mb-1 text-muted small text-uppercase fw-bold">Cliente</p>
+                            <p class="h6">{{contrato.nombre}} {{contrato.apellido}}</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="mb-1 text-muted small text-uppercase fw-bold">Periodo</p>
+                            <p class="h6 text-primary">{{contrato.fecha_inicio}} al {{contrato.fecha_fin}}</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-1 text-muted small text-uppercase fw-bold">Monto Total</p>
+                            <p class="h5 fw-bold text-success">${{contrato.total_contrato}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Equipos y Medidas Técnicas</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Categoría</th>
+                                <th class="text-center">Talla</th>
+                                <th class="text-center">Peso</th>
+                                <th class="text-center">Altura</th>
+                                <th>Nivel</th>
+                                <th>Casco/Garantía</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each detalles}}
+                            <tr>
+                                <td class="fw-bold">{{usuario}}</td>
+                                <td><span class="badge bg-secondary">{{categoria}}</span></td>
+                                <td class="text-center">{{talla}}</td>
+                                <td class="text-center">{{peso}} kg</td>
+                                <td class="text-center">{{altura}} cm</td>
+                                <td>{{nivel}}</td>
+                                <td>
+                                    {{#if casco}}<span class="badge bg-info text-dark">Casco</span>{{/if}}
+                                    {{#if garantia}}<span class="badge bg-warning text-dark">Garantía</span>{{/if}}
+                                </td>
+                                <td class="fw-bold">${{precio_subtotal}}</td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

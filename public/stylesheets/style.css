@@ -1,0 +1,91 @@
+
+body {
+    background-color: #ffffff !important;
+    color: #333;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    margin: 0;
+    padding: 0;
+}
+main {
+    margin: 0 auto; 
+    max-width: 800px; 
+}
+.holder {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo{
+    
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+}
+.imagenlogo{
+    height: 150px;
+    width: 300px;
+}
+
+
+header {
+    background-color: #ff5e1e;
+    padding: 0px 40px;
+}
+
+header h1 {
+    color: white;
+    font-size: 40px;
+    font-weight: 700;
+    font-style: italic;
+    display: inline-block;
+    letter-spacing: -1px;
+}
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+
+footer {
+    background-color: #ff5e1e;
+    clear: both;
+    color: #333;
+    
+    padding: 20px 0;
+    margin-top: 20px; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;  
+}
+
+
+
+
+
+h2 {
+    color: #2e64a1;
+    font-weight: 400;
+}
+.btn-lg:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 94, 30, 0.2);
+}

@@ -1,0 +1,98 @@
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Resumen de tu Reserva</h2>
+
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-header bg-dark text-white">Datos de la Reserva</div>
+        <div class="card-body bg-light">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Titular:</strong> {{titular.nombre}} {{titular.apellido}}</p>
+                    <p><strong>Documento:</strong> {{titular.documento}}</p>
+                    <p><strong>Contacto:</strong> {{titular.email}} | {{titular.telefono}}</p>
+                </div>
+                <div class="col-md-6 border-start">
+                    <p><strong>Fecha Inicio:</strong> {{reserva.fecha_inicio}}</p>
+                    <p><strong>Fecha Fin:</strong> {{reserva.fecha_fin}}</p>
+                    <p><strong>Duración:</strong> <span class="badge bg-primary">{{dias}} días</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Esquiador</th>
+                <th>Datos Técnicos</th>
+                <th>Equipo</th>
+                <th class="text-end">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each personas}}
+            <tr>
+                <td>
+                    <strong>{{this.nombre}}</strong><br>
+                    <small class="text-muted">Doc: {{this.documento}}</small>
+                </td>
+                <td>
+                    <small>
+                        Talla: {{this.talla}} MP | Altura: {{this.altura}}cm | Peso: {{this.peso}}kg<br>
+                        Nivel: <span class="text-capitalize">{{this.nivel}}</span>
+                    </small>
+                </td>
+                <td>
+                    {{#if this.hasCasco}}
+                    <div class="text-success small"><i class="fas fa-check"></i> Casco Incluido (+6€)</div>
+                    {{/if}}
+                    {{#if this.hasGarantia}}
+                    <div class="text-success small"><i class="fas fa-check"></i> Garantía Rotura (+2.5€)</div>
+                    {{/if}}
+                    {{#unless this.hasCasco}}
+                    {{#unless this.hasGarantia}}
+                    <small class="text-muted">Sin extras</small>
+                    {{/unless}}
+                    {{/unless}}
+                </td>
+                <td class="text-end font-monospace">${{this.subtotal}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+        <tfoot class="table-secondary">
+            <tr>
+                <th colspan="3" class="text-end">TOTAL A PAGAR:</th>
+                <th class="text-end text-danger">
+                    <h3>${{total}}</h3>
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+    <div class="alert alert-info border-info mt-4 mb-4 shadow-sm" style="border-left: 5px solid #0dcaf0;">
+        <div class="d-flex">
+            <div class="me-3">
+                <i class="fas fa-info-circle fa-2x text-info"></i>
+            </div>
+            <div>
+                <h5 class="alert-heading fw-bold">Información importante sobre tu reserva</h5>
+                <p class="mb-1">Esta es una <strong>reserva exclusiva de material</strong>. No se realizará ningún cargo
+                    en su tarjeta ahora.</p>
+                <ul class="mb-2">
+                    <li><strong>Pago:</strong> El importe total de <strong>${{total}}</strong> se abona directamente en
+                        el local al momento de retirar el equipo.</li>
+                    <li><strong>Confirmación:</strong> Tras confirmar, recibirás un <strong>correo electrónico</strong>
+                        con todos los detalles de tu pedido y el comprobante de reserva.</li>
+                </ul>
+                <small class="text-muted">* Por favor, presenta el mail de confirmación (digital o impreso) cuando
+                    llegues a la tienda.</small>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between mt-4">
+
+        <a href="/client/personas" class="btn btn-outline-secondary">Editar Datos</a>
+
+        <form action="/client/resumenpedido/confirmar-reserva" method="post">
+            <button type="submit" class="btn btn-lg btn-success">Confirmar y Finalizar</button>
+        </form>
+    </div>
+</div>

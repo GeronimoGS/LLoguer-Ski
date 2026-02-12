@@ -1,0 +1,92 @@
+<div class="container-fluid">
+    <div class="row">
+        <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse min-vh-100">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/panel-admin">
+                            <i class="fas fa-home me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/contratos">
+                            <i class="fas fa-file-invoice me-2"></i> Contratos/Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white active fw-bold" href="/admin/clientes">
+                            <i class="fas fa-users me-2"></i> Clientes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2"><i class="fas fa-users me-2 text-primary"></i>Gestión de Clientes</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <span class="badge bg-primary p-2">Administrador: {{usuario}}</span>
+                </div>
+            </div>
+
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Información de la Base de Datos</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-1 text-muted small text-uppercase fw-bold">Estado del Sistema</p>
+                            <p class="h6">Base de datos de clientes activa</p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <p class="mb-1 text-muted small text-uppercase fw-bold">Total Clientes</p>
+                            <p class="h5 fw-bold text-success">{{clientes.length}} Registrados</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Listado General</h5>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="ps-4">ID</th>
+                                <th>Nombre Completo</th>
+                                <th>Correo Electrónico</th>
+                                <th>Teléfono</th>
+                                <th class="text-end pe-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{#each clientes}}
+                            <tr>
+                                <td class="ps-4 fw-bold text-muted">#{{id_cliente}}</td>
+                                <td class="fw-bold">{{apellido}}, {{nombre}}</td>
+                                <td>{{email}}</td>
+                                <td>{{telefono}}</td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group">
+                                        <a href="mailto:{{email}}" class="btn btn-sm btn-outline-secondary">
+                                            <i class="fas fa-envelope"></i>
+                                        </a>
+                                        <a href="/admin/clientes/editar/{{id_cliente}}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+

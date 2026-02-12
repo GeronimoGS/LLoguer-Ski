@@ -1,0 +1,92 @@
+<div class="container-fluid">
+    <div class="row">
+        <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse min-vh-100">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white active fw-bold" href="/admin/panel-admin">
+                            <i class="fas fa-home me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/contratos">
+                            <i class="fas fa-file-invoice me-2"></i> Contratos/Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/clientes">
+                            <i class="fas fa-users me-2"></i> Clientes
+                        </a>
+                    </li>
+                </ul>
+                <hr class="text-secondary">
+                <div class="px-3">
+                    <a href="/admin/login/logout" class="btn btn-sm btn-outline-danger w-100">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Panel de Control</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <span class="badge bg-primary p-2">Administrador: {{usuario}}</span>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 bg-light">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-muted fw-bold">RESERVAS HOY</h6>
+                            <h2 class="display-6 fw-bold text-primary">12</h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 bg-light">
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-muted fw-bold">CONSULTAS</h6>
+                            <h2 class="display-6 fw-bold text-warning">5</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Acciones Recientes</h5>
+                    </div>
+                <div class="card-body">
+                    <p class="text-muted">Desde aquí puedes gestionar todo el contenido de <strong>Ski LLOGUER</strong>.</p>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-start mt-3">
+                        <a href="/admin/novedades/agregar" class="btn btn-success">
+                            <i class="fas fa-plus"></i> Nueva Novedad
+                        </a>
+                        <a href="/admin/novedades" class="btn btn-primary">
+                            <i class="fas fa-list"></i> Ver Listado
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<style>
+    .sidebar .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+    }
+    .sidebar .nav-link.active {
+        color: #ff5e1e !important; /* Color de tu marca */
+    }
+    main {
+        background-color: #f8f9fa;
+        min-height: 100vh;
+    }
+</style>

@@ -1,0 +1,57 @@
+<div class="container" style="margin: 100px auto;">
+    <div class="row">
+        <div class="col-6 offset-3">
+            <h4 style="text-align: center; font-size: 70px;
+    text-transform: uppercase;
+    font-weight: 700 !important;
+    text-align: center;">Reserva de Esquí/Snow </h4>
+            <hr>
+            <form action="/client/alquiler" method="post">
+                <div class="mb-3 row">
+                    <div class="col-6">
+                        <label class="form-label">Fecha de Inicio</label>
+                        <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio"
+                            min="{{fechaMinima}}" required>
+                    </div>
+
+                    <div class="col-6">
+                        <label class="form-label">Fecha de Fin</label>
+                        <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" required>
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <div class="col-12">
+                        <label class="form-label">Cantidad de personas</label>
+                        <input type="number" class="form-control" placeholder="Ej: 1" value="1"
+                            name="cantidad_personas" min="1">
+                    </div>
+                </div>
+
+
+
+                <button type="submit" style="background-color: #ff5e1e; border-color:#ff5e1e"
+                    class="btn btn-primary w-100">Continuar Reserva</button>
+            </form>
+
+            {{#if error}}
+            <div class="alert alert-danger mt-3">
+                {{message}}
+            </div>
+            {{/if}}
+        </div>
+    </div>
+</div>
+
+<script>
+    const fechaInicio = document.getElementById("fecha_inicio");
+    const fechaFin = document.getElementById("fecha_fin");
+
+    fechaInicio.addEventListener("change", () => {
+        fechaFin.min = fechaInicio.value;
+
+        // Si la fecha fin es menor, la resetea
+        if (fechaFin.value && fechaFin.value <= fechaInicio.value) {
+            fechaFin.value = "";
+        }
+    });
+</script>

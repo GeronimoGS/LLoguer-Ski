@@ -1,0 +1,93 @@
+<div class="container-fluid">
+    <div class="row">
+        <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-dark sidebar collapse min-vh-100">
+            <div class="position-sticky pt-3">
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/panel-admin">
+                            <i class="fas fa-home me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-white active fw-bold" href="/admin/contratos">
+                            <i class="fas fa-file-invoice me-2"></i> Contratos/Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a class="nav-link text-light" href="/admin/clientes">
+                            <i class="fas fa-users me-2"></i> Clientes
+                        </a>
+                    </li>
+                </ul>
+                <hr class="text-secondary">
+                <div class="px-3">
+                    <a href="/admin/login/logout" class="btn btn-sm btn-outline-danger w-100">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2"><i class="fas fa-file-contract me-2 text-primary"></i>Gestión de Contratos</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <span class="badge bg-primary p-2">Administrador: {{usuario}}</span>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Listado General</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4"># ID</th>
+                                    <th>Cliente</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Fin</th>
+                                    <th class="text-center">Total</th>
+                                    <th class="text-end pe-4">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{#each contratos}}
+                                <tr>
+                                    <td class="ps-4 fw-bold">#{{id}}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-2 bg-light text-primary rounded-circle p-2 text-center" style="width: 35px;">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <span>{{nombre}} {{apellido}}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{fecha_inicio}}</td>
+                                    <td>{{fecha_fin}}</td>
+                                    <td class="text-center fw-bold text-success">
+                                        ${{total_contrato}}
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a href="/admin/contratos/consultar/{{id}}" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-search-plus"></i> Consultar
+                                        </a>
+                                    </td>
+                                </tr>
+                                {{/each}}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {{#unless contratos}}
+            <div class="text-center py-5">
+                <p class="text-muted">No se encontraron contratos registrados.</p>
+            </div>
+            {{/unless}}
+        </main>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="container my-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-5 text-center">
+            <h1 class="display-3 fw-bold mb-3" style="color: #333; font-size: 80px;">Contacto</h1>
+            <p class="text-muted" style="font-size: 1.2rem;">¿Tenés dudas sobre el equipo o las reservas? Estamos para ayudarte.</p>
+        </div>
+
+        <div class="col-md-6 offset-md-1">
+            <div class="card border-0 shadow-lg p-4 rounded-4">
+
+                {{#if mensaje_enviado}}
+                    <div class="alert alert-success border-0 shadow-sm mb-4 animate__animated animate__fadeIn">
+                        <i class="fas fa-check-circle me-2"></i> {{mensaje_enviado}}
+                    </div>
+                {{/if}}
+
+                <form action="/client/contacto" method="post" id="formContacto">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nombre</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Tu nombre">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="nombre@ejemplo.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Mensaje</label>
+                        <textarea name="mensaje" class="form-control" rows="4" placeholder="¿En qué podemos ayudarte?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-lg w-100 text-white fw-bold" style="background-color: #ff5e1e; border-radius: 10px;">
+                        <i class="fas fa-paper-plane me-2"></i> Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-5 border-top text-start">
+        <div class="col-md-4 mb-4">
+            <h4 class="fw-bold mb-3" style="color: #2e64a1;">Nuestra Ubicación</h4>
+            <p class="text-muted">
+                <i class="fas fa-map-marker-alt me-2" style="color: #ff5e1e;"></i> 
+                Edificio de telecabina, Base de Canillo, Local 14.<br>
+                Canillo, Andorra.
+            </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <h4 class="fw-bold mb-3" style="color: #2e64a1;">Atención al Cliente</h4>
+            <p class="text-muted">
+                <i class="fas fa-phone-alt me-2" style="color: #ff5e1e;"></i> +376 000 000<br>
+                <i class="fab fa-whatsapp me-2" style="color: #25d366;"></i> +376 000 000
+            </p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <h4 class="fw-bold mb-3" style="color: #2e64a1;">Horarios</h4>
+            <p class="text-muted">
+                Lunes a Domingos: 08:00 a 20:00 hs<br>
+                (Temporada Alta)
+            </p>
+        </div>
+    </div>
+</div>
